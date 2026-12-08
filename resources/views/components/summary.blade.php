@@ -1,0 +1,19 @@
+@props(['summary'])
+<div class="summary">
+  <ul class="summary-items">
+    @foreach ($summary['lines'] as $line)
+    <li class="summary-item">
+      <div class="summary-thumb">@if ($line['image'])<img src="{{ $line['image'] }}" alt="" loading="lazy">@endif<span class="summary-qty"><span class="sr-only">Cantidad: </span>{{ $line['quantity'] }}</span></div>
+      <p class="summary-name">{{ $line['title'] }}@if ($line['variant'])<span class="muted">{{ $line['variant'] }}</span>@endif</p>
+      <p class="summary-price">{{ $line['total'] }}</p>
+    </li>
+    @endforeach
+  </ul>
+  <dl class="totals">
+    <div><dt>Subtotal</dt><dd>{{ $summary['subtotal'] }}</dd></div>
+    @if ($summary['discount'])<div><dt>Descuentos</dt><dd>{{ $summary['discount'] }}</dd></div>@endif
+    <div><dt>Envío</dt><dd>{{ $summary['shipping'] }}</dd></div>
+    @if ($summary['tax'])<div><dt>Impuestos</dt><dd>{{ $summary['tax'] }}</dd></div>@endif
+    <div class="totals-total"><dt>Total</dt><dd><span class="currency">{{ $summary['currency'] }}</span> {{ $summary['total'] }}</dd></div>
+  </dl>
+</div>
