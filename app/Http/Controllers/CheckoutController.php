@@ -11,7 +11,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Str;
 
 class CheckoutController extends Controller
 {
@@ -249,7 +248,7 @@ class CheckoutController extends Controller
         $payment = $order['payment'] ?? null;
         $redirectUrl = ($payment['actionKind'] ?? null) === 'redirect' ? ($payment['action']['url'] ?? null) : null;
         $response = $redirectUrl === null
-            ? redirect('/orders/'.Str::afterLast($order['orderStatusUrl'], '/'))
+            ? redirect('/orders/'.$order['statusToken'])
             : redirect()->away($redirectUrl);
 
         return $response->withoutCookie(Shop::CART_COOKIE);

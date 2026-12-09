@@ -63,7 +63,7 @@ class OrderController extends Controller
                 'title' => $item['title'],
                 'variant' => Format::variant($item['title'], $item['variantTitle'] ?? null),
                 'quantity' => Format::quantity($item['quantity']),
-                'total' => $money->format($item['unitPrice'] * $item['quantity']),
+                'total' => $money->format($item['subTotal']),
             ], $order['items'] ?? []),
             'shipTo' => self::shipTo($order),
             'subtotal' => $money->format($order['subTotal']),
