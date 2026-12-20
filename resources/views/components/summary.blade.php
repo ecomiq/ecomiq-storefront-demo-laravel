@@ -12,7 +12,7 @@
   <dl class="totals">
     <div><dt>Subtotal</dt><dd>{{ $summary['subtotal'] }}</dd></div>
     @if ($summary['discount'])<div><dt>Descuentos</dt><dd>{{ $summary['discount'] }}</dd></div>@endif
-    <div><dt>Envío</dt><dd>{{ $summary['shipping'] }}</dd></div>
+    <div><dt>Envío</dt><dd>{{ $summary['shipping'] }}</dd>@foreach ($summary['shippingPromotions'] as $promotion)<dd class="totals-promotion"><span>{{ $promotion['name'] }}</span><span>{{ $promotion['amount'] }}</span></dd>@endforeach</div>
     @if ($summary['tax'])<div><dt>Impuestos</dt><dd>{{ $summary['tax'] }}</dd></div>@endif
     <div class="totals-total"><dt>Total</dt><dd><span class="currency">{{ $summary['currency'] }}</span> {{ $summary['total'] }}</dd></div>
   </dl>

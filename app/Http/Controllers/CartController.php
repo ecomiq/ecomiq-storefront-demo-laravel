@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Ecomiq\ApiError;
 use App\Shop\BuyerMessage;
 use App\Shop\Format;
+use App\Shop\Summary;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -37,8 +38,9 @@ class CartController extends Controller
             'count' => (int) array_sum(array_column($cart['items'], 'quantity')),
             'lines' => $lines,
             'subtotal' => $money->format($totals['subtotal']),
-            'discount' => $money->discount($totals['discountTotal']),
+            'discount' => $money->discount(Summary::itemsDiscount($totals)),
             'shipping' => ($cart['shippingMethods'] ?? []) === [] ? null : $money->orFree($totals['shippingTotal']),
+            'shippingPromotions' => Summary::shippingPromotions($cart, $money),
             'tax' => $money->tax($totals['taxTotal'] ?? 0),
             'total' => $money->format($totals['total']),
         ]);

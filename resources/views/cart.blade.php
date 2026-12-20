@@ -50,7 +50,7 @@
     <dl class="totals">
       <div><dt>Subtotal</dt><dd>{{ $subtotal }}</dd></div>
       @if ($discount)<div><dt>Descuentos</dt><dd>{{ $discount }}</dd></div>@endif
-      @if ($shipping)<div><dt>Envío</dt><dd>{{ $shipping }}</dd></div>@endif
+      @if ($shipping)<div><dt>Envío</dt><dd>{{ $shipping }}</dd>@foreach ($shippingPromotions as $promotion)<dd class="totals-promotion"><span>{{ $promotion['name'] }}</span><span>{{ $promotion['amount'] }}</span></dd>@endforeach</div>@endif
       @if ($tax)<div><dt>Impuestos</dt><dd>{{ $tax }}</dd></div>@endif
       <div class="totals-total"><dt>Total</dt><dd>{{ $total }}</dd></div>
     </dl>

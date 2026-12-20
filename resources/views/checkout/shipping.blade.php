@@ -17,7 +17,7 @@
         <label class="choice">
           <input type="radio" name="{{ $group['field'] }}" value="{{ $rate['key'] }}" @checked($rate['checked']) required>
           <span class="choice-main"><span>{{ $rate['name'] }}</span>@if ($rate['detail'])<span class="muted">{{ $rate['detail'] }}</span>@endif</span>
-          <span class="choice-price">{{ $rate['price'] }}</span>
+          <span class="choice-price">@if ($rate['original'])<s>{{ $rate['original'] }}</s>@endif{{ $rate['price'] }}</span>
         </label>
         @endforeach
       </div>

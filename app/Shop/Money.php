@@ -45,6 +45,15 @@ final class Money
         return $amount === 0.0 ? 'Gratis' : $this->format($amount);
     }
 
+    public function rate(float $price, ?float $discountedPrice): array
+    {
+        if ($discountedPrice === null || $discountedPrice >= $price) {
+            return ['price' => $this->orFree($price), 'original' => null];
+        }
+
+        return ['price' => $this->orFree($discountedPrice), 'original' => $this->format($price)];
+    }
+
     public function discount(float $amount): ?string
     {
         return $amount === 0.0 ? null : $this->format(-abs($amount));

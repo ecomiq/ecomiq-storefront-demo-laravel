@@ -18,10 +18,29 @@ final class Summary
             ], $cart['items']),
             'subtotal' => $money->format($totals['subtotal']),
             'shipping' => ($cart['shippingMethods'] ?? []) === [] ? 'Por calcular' : $money->orFree($totals['shippingTotal']),
-            'discount' => $money->discount($totals['discountTotal']),
+            'shippingPromotions' => self::shippingPromotions($cart, $money),
+            'discount' => $money->discount(self::itemsDiscount($totals)),
             'tax' => $money->tax($totals['taxTotal'] ?? 0),
             'total' => $money->format($totals['total']),
             'currency' => $cart['currencyCode'],
         ];
+    }
+
+    public static function itemsDiscount(array $totals): float
+    {
+        return round($totals['discountTotal'] - ($totals['shippingOriginalTotal'] - $totals['shippingTotal']), 2);
+    }
+
+    public static function shippingPromotions(array $cart, Money $money): array
+    {
+        $promotions = array_filter(
+            $cart['promotions'] ?? [],
+            fn (array $promotion): bool => $promotion['target'] === 'shipping' && $promotion['amount'] > 0,
+        );
+
+        return array_values(array_map(
+            fn (array $promotion): array => ['name' => $promotion['name'], 'amount' => $money->format(-$promotion['amount'])],
+            $promotions,
+        ));
     }
 }

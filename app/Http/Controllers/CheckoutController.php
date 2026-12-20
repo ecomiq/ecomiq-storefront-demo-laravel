@@ -131,11 +131,13 @@ class CheckoutController extends Controller
             $rates = [];
             foreach ($group['rates'] ?? [] as $position => $rate) {
                 $key = self::rateKey($rate);
+                $price = $money->rate($rate['price'], $rate['discountedPrice'] ?? null);
                 $rates[] = [
                     'key' => $key,
                     'name' => $rate['displayName'] ?? $rate['name'],
                     'detail' => self::rateDetail($rate),
-                    'price' => $money->orFree($rate['price']),
+                    'price' => $price['price'],
+                    'original' => $price['original'],
                     'checked' => $chosenKey === null ? $position === 0 : $chosenKey === $key,
                 ];
             }
